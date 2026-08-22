@@ -1,0 +1,7 @@
+{
+  "name": "Java VPN",
+  "description": "Production-grade Java VPN client and server with encrypted tunnel, TUN interface, live diagnostics, and connection management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
