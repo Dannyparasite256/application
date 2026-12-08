@@ -84,9 +84,9 @@ class JavaVpnClient(
         onLogEvent?.invoke(level, msg)
     }
 
-    private fun setState(state: ConnectionState, msg: String) {
+    private fun setState(state: ConnectionState, msg: String, detail: String = msg) {
         connectionState = state
-        log("INFO", "Client State: $state - $msg")
+        log("INFO", "Client State: $state - $detail")
         eventListener?.onStateChanged(state, msg)
     }
 
@@ -99,7 +99,11 @@ class JavaVpnClient(
     }
 
     private fun doConnect() {
-        setState(ConnectionState.CONNECTING, "Connecting to ${config.serverHost}:${config.serverPort}...")
+        setState(
+            ConnectionState.CONNECTING,
+            "Opening a private route.",
+            "Connecting to ${config.serverHost}:${config.serverPort}"
+        )
 
         try {
             serverAddress = InetSocketAddress(config.serverHost, config.serverPort)
@@ -134,7 +138,7 @@ class JavaVpnClient(
     private var clientRandom = ByteArray(32)
 
     private fun initiateHandshake() {
-        setState(ConnectionState.HANDSHAKING, "Negotiating cryptographic keys...")
+        setState(ConnectionState.HANDSHAKING, "Agreeing on keys.", "Negotiating cryptographic keys")
         clientRandom = VpnCrypto.randomBytes(32)
 
         val handshakeInit = VpnProtocol.buildHandshakeInit(
@@ -221,7 +225,11 @@ class JavaVpnClient(
             negotiatedMtu = parsed.mtu
 
             reconnectAttempts = 0
-            setState(ConnectionState.CONNECTED, "Connected! Virtual IP: ${parsed.virtualIp}, DNS: $assignedDns, MTU: $negotiatedMtu")
+            setState(
+                ConnectionState.CONNECTED,
+                "Traffic is inside the tunnel.",
+                "Virtual IP: ${parsed.virtualIp}, DNS: $assignedDns, MTU: $negotiatedMtu"
+            )
             eventListener?.onTunnelEstablished(parsed.virtualIp, assignedDns!!, negotiatedMtu)
         } catch (e: Exception) {
             log("ERROR", "Failed to finalize crypto handshake: ${e.message}")
@@ -335,7 +343,11 @@ class JavaVpnClient(
         if (config.autoReconnect && reconnectAttempts < config.maxReconnectAttempts) {
             reconnectAttempts++
             val backoffSeconds = Math.min(30, 2 * reconnectAttempts)
-            setState(ConnectionState.RECONNECTING, "Connection lost. Reconnecting in ${backoffSeconds}s (attempt $reconnectAttempts)...")
+            setState(
+                ConnectionState.RECONNECTING,
+                "The route dropped. Trying again.",
+                "Reconnecting in ${backoffSeconds}s (attempt $reconnectAttempts)"
+            )
 
             Executors.newSingleThreadScheduledExecutor().schedule({
                 if (isRunning.get()) {
@@ -343,7 +355,7 @@ class JavaVpnClient(
                 }
             }, backoffSeconds.toLong(), TimeUnit.SECONDS)
         } else {
-            setState(ConnectionState.FAILED, "Connection failed: $reason")
+            setState(ConnectionState.FAILED, "Could not connect.", "Connection failed: $reason")
             eventListener?.onDisconnected(reason)
         }
     }
@@ -352,7 +364,7 @@ class JavaVpnClient(
     fun disconnect() {
         if (!isRunning.getAndSet(false)) return
 
-        setState(ConnectionState.DISCONNECTED, "Disconnecting...")
+        setState(ConnectionState.DISCONNECTED, "Closing.", "Disconnecting")
 
         activeSession?.let { session ->
             try {
@@ -364,7 +376,7 @@ class JavaVpnClient(
 
         cleanupResources()
         eventListener?.onDisconnected("User disconnected")
-        setState(ConnectionState.DISCONNECTED, "Disconnected")
+        setState(ConnectionState.DISCONNECTED, "Traffic is not tunneled.", "Disconnected")
     }
 
     private fun cleanupResources() {

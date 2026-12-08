@@ -52,9 +52,9 @@ import androidx.compose.ui.unit.sp
 import com.example.data.entity.VpnServerProfile
 import com.example.ui.theme.HighDensityBorderSubtle
 import com.example.ui.theme.HighDensityPrimary
-import com.example.ui.theme.HighDensityPrimaryContainer
 import com.example.ui.theme.HighDensityTerminalBackground
 import com.example.ui.theme.HighDensityTerminalBorder
+import com.example.ui.theme.HighDensityTerminalMuted
 import com.example.ui.theme.HighDensityTerminalText
 import com.example.ui.theme.TextSlate400
 import com.example.ui.theme.TextSlate500
@@ -113,38 +113,36 @@ fun ExportScreen(
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         val clip = ClipData.newPlainText(label, text)
         clipboard.setPrimaryClip(clip)
-        Toast.makeText(context, "Copied $label to clipboard!", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
     }
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
-            .padding(16.dp)
+            .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
         Text(
-            text = "DEPLOYMENT & SECURITY CONFIG",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = HighDensityPrimary,
-            letterSpacing = 1.sp
+            text = "Export",
+            style = MaterialTheme.typography.headlineSmall,
+            color = TextSlate800
         )
         Text(
-            text = "Generate and export production configurations for Linux VPS and Java clients.",
-            style = MaterialTheme.typography.bodySmall,
+            text = "Keys and files for this server.",
+            style = MaterialTheme.typography.bodyMedium,
             color = TextSlate500
         )
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Cryptographic KeyPair Card
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             shape = RoundedCornerShape(16.dp),
-            border = BorderStroke(1.dp, HighDensityBorderSubtle)
+            border = BorderStroke(1.dp, HighDensityBorderSubtle),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -154,14 +152,13 @@ fun ExportScreen(
                         Icon(
                             imageVector = Icons.Default.VpnKey,
                             contentDescription = "ECDH Keys",
-                            tint = HighDensityPrimary,
-                            modifier = Modifier.size(20.dp)
+                            tint = TextSlate500,
+                            modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "EPHEMERAL ECDH KEYPAIR",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
+                            text = "Keys",
+                            style = MaterialTheme.typography.titleSmall,
                             color = TextSlate800
                         )
                     }
@@ -173,7 +170,7 @@ fun ExportScreen(
                         Icon(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = "Regenerate Keys",
-                            tint = HighDensityPrimary
+                            tint = TextSlate500
                         )
                     }
                 }
@@ -185,10 +182,9 @@ fun ExportScreen(
                 }
 
                 Text(
-                    text = "Public Key (Curve secp256r1 Base64):",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = TextSlate500,
-                    fontSize = 11.sp
+                    text = "Public key",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = TextSlate400
                 )
 
                 Surface(
@@ -215,7 +211,7 @@ fun ExportScreen(
                             Icon(
                                 imageVector = Icons.Default.ContentCopy,
                                 contentDescription = "Copy",
-                                tint = Color(0xFF4ADE80),
+                                tint = HighDensityTerminalMuted,
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -246,8 +242,8 @@ fun ExportScreen(
                         Text(
                             text = title,
                             fontSize = 11.sp,
-                            fontWeight = if (selectedTabIndex == index) FontWeight.Bold else FontWeight.Normal,
-                            color = if (selectedTabIndex == index) HighDensityPrimary else TextSlate500
+                            fontWeight = if (selectedTabIndex == index) FontWeight.Medium else FontWeight.Normal,
+                            color = if (selectedTabIndex == index) TextSlate800 else TextSlate500
                         )
                     },
                     modifier = Modifier.testTag("tab_export_$index")
@@ -257,14 +253,14 @@ fun ExportScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Code Viewer Card
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             shape = RoundedCornerShape(16.dp),
-            border = BorderStroke(1.dp, HighDensityBorderSubtle)
+            border = BorderStroke(1.dp, HighDensityBorderSubtle),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -273,9 +269,9 @@ fun ExportScreen(
                     Text(
                         text = tabs[selectedTabIndex],
                         style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                         fontFamily = FontFamily.Monospace,
-                        color = HighDensityPrimary
+                        color = TextSlate800
                     )
 
                     Button(
@@ -284,12 +280,10 @@ fun ExportScreen(
                             containerColor = HighDensityPrimary,
                             contentColor = Color.White
                         ),
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.testTag("copy_config_content_btn")
                     ) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("COPY", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("Copy", style = MaterialTheme.typography.labelLarge)
                     }
                 }
 

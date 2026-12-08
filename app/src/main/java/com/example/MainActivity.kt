@@ -5,8 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
@@ -77,10 +75,10 @@ sealed class NavTab(
     val outlinedIcon: ImageVector,
     val testTag: String
 ) {
-    data object Dashboard : NavTab("Tunnel", Icons.Filled.Security, Icons.Outlined.Security, "tab_dashboard")
+    data object Dashboard : NavTab("Home", Icons.Filled.Security, Icons.Outlined.Security, "tab_dashboard")
     data object Servers : NavTab("Servers", Icons.Filled.Dns, Icons.Outlined.Dns, "tab_servers")
-    data object Diagnostics : NavTab("Inspect", Icons.Filled.NetworkCheck, Icons.Outlined.NetworkCheck, "tab_diagnostics")
-    data object Export : NavTab("Config", Icons.Filled.Code, Icons.Outlined.Code, "tab_export")
+    data object Diagnostics : NavTab("Logs", Icons.Filled.NetworkCheck, Icons.Outlined.NetworkCheck, "tab_diagnostics")
+    data object Export : NavTab("Export", Icons.Filled.Code, Icons.Outlined.Code, "tab_export")
 }
 
 @Composable
@@ -124,8 +122,8 @@ fun MainAppContent(viewModel: VpnViewModel) {
                         label = {
                             Text(
                                 text = tab.title,
-                                fontSize = 11.sp,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                fontSize = 12.sp,
+                                fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal
                             )
                         },
                         colors = NavigationBarItemDefaults.colors(

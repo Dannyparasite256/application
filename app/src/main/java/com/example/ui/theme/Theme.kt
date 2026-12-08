@@ -29,28 +29,28 @@ private val HighDensityColorScheme = lightColorScheme(
 )
 
 private val HighDensityDarkColorScheme = darkColorScheme(
-    primary = Color(0xFFD0BCFF),
-    onPrimary = Color(0xFF381E72),
-    primaryContainer = Color(0xFF4F378B),
-    onPrimaryContainer = Color(0xFFEADDFF),
-    secondary = Color(0xFFCCC2DC),
-    onSecondary = Color(0xFF332D41),
-    secondaryContainer = Color(0xFF4A4458),
-    onSecondaryContainer = Color(0xFFE8DEF8),
-    tertiary = Color(0xFF4ADE80),
-    background = Color(0xFF141218),
-    onBackground = Color(0xFFE6E1E5),
-    surface = Color(0xFF1C1B1F),
-    onSurface = Color(0xFFE6E1E5),
-    surfaceVariant = Color(0xFF49454F),
-    onSurfaceVariant = Color(0xFFCAC4D0),
-    outline = Color(0xFF938F99),
-    error = Color(0xFFF2B8B5)
+    primary = Color(0xFFE8E4DC),
+    onPrimary = Color(0xFF1C1B19),
+    primaryContainer = Color(0xFF2A2926),
+    onPrimaryContainer = Color(0xFFE8E4DC),
+    secondary = Color(0xFFC4BFB6),
+    onSecondary = Color(0xFF1C1B19),
+    secondaryContainer = Color(0xFF2A2926),
+    onSecondaryContainer = Color(0xFFE8E4DC),
+    tertiary = Color(0xFF8FCBAB),
+    background = Color(0xFF0E0E0D),
+    onBackground = Color(0xFFE8E4DC),
+    surface = Color(0xFF161615),
+    onSurface = Color(0xFFE8E4DC),
+    surfaceVariant = Color(0xFF242321),
+    onSurfaceVariant = Color(0xFFA39E95),
+    outline = Color(0xFF3A3834),
+    error = Color(0xFFE7B2AC)
 )
 
 @Composable
 fun JavaVpnTheme(
-    darkTheme: Boolean = false, // High Density theme default is the crisp, polished high-density light palette
+    darkTheme: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) HighDensityDarkColorScheme else HighDensityColorScheme

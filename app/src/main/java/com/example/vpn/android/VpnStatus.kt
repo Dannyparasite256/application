@@ -18,7 +18,7 @@ data class VpnStatus(
     val packetsSent: Long = 0,
     val packetsReceived: Long = 0,
     val sessionDurationSeconds: Long = 0,
-    val message: String = "Ready to connect"
+    val message: String = "Traffic is not tunneled."
 ) {
     enum class State {
         DISCONNECTED,
