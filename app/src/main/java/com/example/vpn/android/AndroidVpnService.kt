@@ -92,7 +92,7 @@ class AndroidVpnService : VpnService() {
                 state = VpnStatus.State.CONNECTING,
                 serverName = serverName,
                 serverHost = "$host:$port",
-                message = "Initiating encrypted tunnel connection..."
+                message = "Opening a private route."
             )
         }
 
@@ -123,7 +123,13 @@ class AndroidVpnService : VpnService() {
                     VpnManager.updateStatus {
                         it.copy(state = mappedState, message = message)
                     }
-                    updateNotification("VPN: ${state.name} ($serverName)")
+                    val note = when (mappedState) {
+                        VpnStatus.State.CONNECTED -> "Protected · $serverName"
+                        VpnStatus.State.CONNECTING, VpnStatus.State.HANDSHAKING -> "Connecting · $serverName"
+                        VpnStatus.State.RECONNECTING -> "Reconnecting · $serverName"
+                        else -> "Not connected"
+                    }
+                    updateNotification(note)
                 }
 
                 override fun onTunnelEstablished(virtualIp: String, dns: String, mtu: Int) {
@@ -203,10 +209,10 @@ class AndroidVpnService : VpnService() {
                 virtualIp = virtualIp,
                 dns = dns,
                 mtu = mtu,
-                message = "Encrypted tunnel active & secured"
+                message = "Traffic is inside the tunnel."
             )
         }
-        updateNotification("Connected to $serverName ($virtualIp)")
+        updateNotification("Protected · $serverName")
     }
 
     private fun stopVpn() {
@@ -237,7 +243,7 @@ class AndroidVpnService : VpnService() {
                 latencyMs = 0,
                 uploadSpeedBps = 0,
                 downloadSpeedBps = 0,
-                message = "VPN Disconnected"
+                message = "Traffic is not tunneled."
             )
         }
         stopForeground(STOP_FOREGROUND_REMOVE)
@@ -252,10 +258,10 @@ class AndroidVpnService : VpnService() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "VPN Connection Status",
+                "Connection",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Shows live Java VPN tunnel status and data metrics"
+                description = "Status for the private tunnel"
             }
             val manager = getSystemService(NotificationManager::class.java)
             manager?.createNotificationChannel(channel)
@@ -278,7 +284,7 @@ class AndroidVpnService : VpnService() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Java VPN Secure Tunnel")
+            .setContentTitle("Java VPN")
             .setContentText(statusText)
             .setSmallIcon(android.R.drawable.ic_lock_lock)
             .setOngoing(true)

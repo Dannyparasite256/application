@@ -2,45 +2,45 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// High Density Theme Color Palette
-val HighDensityPrimary = Color(0xFF6750A4)
-val HighDensityOnPrimary = Color(0xFFFFFFFF)
-val HighDensityPrimaryContainer = Color(0xFFEADDFF)
-val HighDensityOnPrimaryContainer = Color(0xFF21005D)
-val HighDensityPrimaryPressed = Color(0xFF4F378B)
+// Warm ink on paper. One accent, no template purple.
+val HighDensityPrimary = Color(0xFF1C1B19)
+val HighDensityOnPrimary = Color(0xFFFAF9F6)
+val HighDensityPrimaryContainer = Color(0xFFF0EEE8)
+val HighDensityOnPrimaryContainer = Color(0xFF1C1B19)
+val HighDensityPrimaryPressed = Color(0xFF2C2A27)
 
-val HighDensitySecondary = Color(0xFF625B71)
-val HighDensitySecondaryContainer = Color(0xFFE8DEF8)
-val HighDensityOnSecondaryContainer = Color(0xFF1D192B)
+val HighDensitySecondary = Color(0xFF6F6A62)
+val HighDensitySecondaryContainer = Color(0xFFF0EEE8)
+val HighDensityOnSecondaryContainer = Color(0xFF1C1B19)
 
-val HighDensitySuccess = Color(0xFF22C55E)
-val HighDensitySuccessDark = Color(0xFF16A34A)
-val HighDensitySuccessLight = Color(0xFFDCFCE7)
+val HighDensitySuccess = Color(0xFF2F6B4F)
+val HighDensitySuccessDark = Color(0xFF1E4D38)
+val HighDensitySuccessLight = Color(0xFFE7F0EA)
 
-val HighDensityInfo = Color(0xFF2563EB)
-val HighDensityInfoLight = Color(0xFFDBEAFE)
+val HighDensityInfo = Color(0xFF3E4A57)
+val HighDensityInfoLight = Color(0xFFEEF1F4)
 
-val HighDensityWarning = Color(0xFFF59E0B)
-val HighDensityError = Color(0xFFB3261E)
-val HighDensityErrorContainer = Color(0xFFF9DEDC)
+val HighDensityWarning = Color(0xFF8A6A2F)
+val HighDensityError = Color(0xFF8E3B34)
+val HighDensityErrorContainer = Color(0xFFF6E8E6)
 
-// Surfaces & Backgrounds
-val HighDensityBackground = Color(0xFFF3F4F9)
+// Surfaces
+val HighDensityBackground = Color(0xFFF6F4F1)
 val HighDensitySurface = Color(0xFFFFFFFF)
-val HighDensityShieldSurface = Color(0xFFFEF7FF)
-val HighDensitySurfaceVariant = Color(0xFFF1F5F9)
-val HighDensityBorder = Color(0xFFCAC4D0)
-val HighDensityBorderSubtle = Color(0xFFE2E8F0)
+val HighDensityShieldSurface = Color(0xFFFFFFFF)
+val HighDensitySurfaceVariant = Color(0xFFF3F1ED)
+val HighDensityBorder = Color(0xFFE4E0D8)
+val HighDensityBorderSubtle = Color(0xFFECE8E1)
 
-// High Density Dark Terminal (for Diagnostics & Logs)
-val HighDensityTerminalBackground = Color(0xFF1C1B1F)
-val HighDensityTerminalBorder = Color(0xFF333038)
-val HighDensityTerminalText = Color(0xFFE6E1E5)
-val HighDensityTerminalMuted = Color(0xFF938F99)
+// Quiet log surface
+val HighDensityTerminalBackground = Color(0xFF141413)
+val HighDensityTerminalBorder = Color(0xFF2A2926)
+val HighDensityTerminalText = Color(0xFFE7E3DB)
+val HighDensityTerminalMuted = Color(0xFF8A857C)
 
-// Typography Colors
-val TextSlate800 = Color(0xFF1E293B)
-val TextSlate600 = Color(0xFF475569)
-val TextSlate500 = Color(0xFF64748B)
-val TextSlate400 = Color(0xFF94A3B8)
-val TextSlate300 = Color(0xFFCBD5E1)
+// Type
+val TextSlate800 = Color(0xFF1C1B19)
+val TextSlate600 = Color(0xFF4A463F)
+val TextSlate500 = Color(0xFF6F6A62)
+val TextSlate400 = Color(0xFF8C877F)
+val TextSlate300 = Color(0xFFD4CFC6)

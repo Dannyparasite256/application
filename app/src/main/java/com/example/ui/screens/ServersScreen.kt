@@ -23,10 +23,8 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Router
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -50,17 +48,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.entity.VpnServerProfile
+import com.example.ui.theme.HighDensityBorder
 import com.example.ui.theme.HighDensityBorderSubtle
 import com.example.ui.theme.HighDensityError
 import com.example.ui.theme.HighDensityPrimary
 import com.example.ui.theme.HighDensityPrimaryContainer
-import com.example.ui.theme.HighDensitySuccess
 import com.example.ui.theme.HighDensitySuccessDark
-import com.example.ui.theme.HighDensitySuccessLight
+import com.example.ui.theme.HighDensitySurfaceVariant
 import com.example.ui.theme.TextSlate400
 import com.example.ui.theme.TextSlate500
 import com.example.ui.theme.TextSlate600
@@ -85,21 +82,19 @@ fun ServersScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Header
             item {
                 Text(
-                    text = "VPN SERVERS & NODES",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = HighDensityPrimary,
-                    letterSpacing = 1.sp
+                    text = "Servers",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = TextSlate800
                 )
                 Text(
-                    text = "Select remote servers or host a Java VPN Server locally on this device.",
-                    style = MaterialTheme.typography.bodySmall,
+                    text = "A location, or one on this phone.",
+                    style = MaterialTheme.typography.bodyMedium,
                     color = TextSlate500
                 )
                 Spacer(modifier = Modifier.height(4.dp))
@@ -109,14 +104,10 @@ fun ServersScreen(
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (isEmbeddedServerRunning) HighDensitySuccessLight else MaterialTheme.colorScheme.surface
-                    ),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(
-                        1.dp,
-                        if (isEmbeddedServerRunning) HighDensitySuccess else HighDensityBorderSubtle
-                    )
+                    border = BorderStroke(1.dp, HighDensityBorderSubtle),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(
@@ -129,7 +120,7 @@ fun ServersScreen(
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Surface(
-                                    color = if (isEmbeddedServerRunning) HighDensitySuccess.copy(alpha = 0.2f) else HighDensityPrimaryContainer,
+                                    color = HighDensityPrimaryContainer,
                                     shape = CircleShape,
                                     modifier = Modifier.size(40.dp)
                                 ) {
@@ -137,7 +128,7 @@ fun ServersScreen(
                                         Icon(
                                             imageVector = Icons.Default.Router,
                                             contentDescription = "Embedded Server",
-                                            tint = if (isEmbeddedServerRunning) HighDensitySuccessDark else HighDensityPrimary,
+                                            tint = TextSlate600,
                                             modifier = Modifier.size(22.dp)
                                         )
                                     }
@@ -145,17 +136,14 @@ fun ServersScreen(
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
                                     Text(
-                                        text = "Embedded Java VPN Server",
+                                        text = "On this phone",
                                         style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.Bold,
                                         color = TextSlate800
                                     )
                                     Text(
-                                        text = "Port 51820 • UDP • Gateway 10.8.0.1",
+                                        text = if (isEmbeddedServerRunning) "Listening · 51820" else "Stopped · 51820",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = TextSlate500,
-                                        fontFamily = FontFamily.Monospace,
-                                        fontSize = 11.sp
+                                        color = TextSlate500
                                     )
                                 }
                             }
@@ -166,19 +154,12 @@ fun ServersScreen(
                                     containerColor = if (isEmbeddedServerRunning) HighDensityError else HighDensitySuccessDark,
                                     contentColor = Color.White
                                 ),
-                                shape = RoundedCornerShape(20.dp),
+                                shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.testTag("toggle_embedded_server_btn")
                             ) {
-                                Icon(
-                                    imageVector = if (isEmbeddedServerRunning) Icons.Default.Stop else Icons.Default.PlayArrow,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = if (isEmbeddedServerRunning) "STOP" else "START",
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 12.sp
+                                    text = if (isEmbeddedServerRunning) "Stop" else "Start",
+                                    style = MaterialTheme.typography.labelLarge
                                 )
                             }
                         }
@@ -187,18 +168,15 @@ fun ServersScreen(
                         AnimatedVisibility(visible = isEmbeddedServerRunning) {
                             Column(modifier = Modifier.padding(top = 12.dp)) {
                                 Text(
-                                    text = "CONNECTED CLIENTS (${embeddedServerClients.size}):",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = HighDensitySuccessDark,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 10.sp
+                                    text = "Clients · ${embeddedServerClients.size}",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = TextSlate400
                                 )
                                 if (embeddedServerClients.isEmpty()) {
                                     Text(
-                                        text = "No active clients connected yet. Connect using 127.0.0.1!",
+                                        text = "None yet.",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = TextSlate500,
-                                        fontSize = 11.sp
+                                        color = TextSlate500
                                     )
                                 } else {
                                     embeddedServerClients.forEach { clientInfo ->
@@ -219,11 +197,9 @@ fun ServersScreen(
 
             item {
                 Text(
-                    text = "SAVED SERVER PROFILES (${servers.size})",
+                    text = "Saved · ${servers.size}",
                     style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = TextSlate400,
-                    fontSize = 11.sp
+                    color = TextSlate400
                 )
             }
 
@@ -237,13 +213,11 @@ fun ServersScreen(
                         .clickable { onSelectServer(server) }
                         .testTag("server_card_${server.id}"),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (isSelected) HighDensityPrimaryContainer.copy(alpha = 0.4f) else MaterialTheme.colorScheme.surface
+                        containerColor = if (isSelected) HighDensityPrimaryContainer else MaterialTheme.colorScheme.surface
                     ),
                     shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(
-                        width = if (isSelected) 2.dp else 1.dp,
-                        color = if (isSelected) HighDensityPrimary else HighDensityBorderSubtle
-                    )
+                    border = BorderStroke(1.dp, HighDensityBorderSubtle),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
                     Row(
                         modifier = Modifier
@@ -257,7 +231,7 @@ fun ServersScreen(
                             modifier = Modifier.weight(1f)
                         ) {
                             Surface(
-                                color = if (isSelected) HighDensityPrimary else HighDensityPrimaryContainer,
+                                color = if (isSelected) HighDensityPrimary else HighDensitySurfaceVariant,
                                 shape = CircleShape,
                                 modifier = Modifier.size(36.dp)
                             ) {
@@ -265,7 +239,7 @@ fun ServersScreen(
                                     Icon(
                                         imageVector = if (isSelected) Icons.Default.Check else Icons.Default.Public,
                                         contentDescription = null,
-                                        tint = if (isSelected) Color.White else HighDensityPrimary,
+                                        tint = if (isSelected) Color.White else TextSlate600,
                                         modifier = Modifier.size(20.dp)
                                     )
                                 }
@@ -278,33 +252,30 @@ fun ServersScreen(
                                     Text(
                                         text = server.name,
                                         style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.Bold,
                                         color = TextSlate800
                                     )
                                     if (server.isDefault) {
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Surface(
-                                            color = HighDensityPrimaryContainer,
-                                            shape = RoundedCornerShape(4.dp)
+                                            color = Color.Transparent,
+                                            shape = RoundedCornerShape(4.dp),
+                                            border = BorderStroke(1.dp, HighDensityBorder)
                                         ) {
                                             Text(
-                                                text = "DEFAULT",
-                                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
+                                                text = "Default",
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                                                 style = MaterialTheme.typography.labelSmall,
-                                                fontSize = 9.sp,
-                                                color = HighDensityPrimary,
-                                                fontWeight = FontWeight.Bold
+                                                color = TextSlate500
                                             )
                                         }
                                     }
                                 }
 
                                 Text(
-                                    text = "${server.host}:${server.port} • MTU ${server.mtu} • DNS ${server.dns}",
+                                    text = "${server.host}:${server.port}",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextSlate500,
-                                    fontFamily = FontFamily.Monospace,
-                                    fontSize = 11.sp
+                                    fontFamily = FontFamily.Monospace
                                 )
                             }
                         }
@@ -356,7 +327,7 @@ fun ServersScreen(
             },
             containerColor = HighDensityPrimary,
             contentColor = Color.White,
-            shape = RoundedCornerShape(16.dp),
+            shape = CircleShape,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(20.dp)
@@ -396,9 +367,9 @@ fun AddEditServerDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = if (initialServer == null) "Add VPN Server" else "Edit Server Profile",
-                fontWeight = FontWeight.Bold,
-                color = HighDensityPrimary
+                text = if (initialServer == null) "New server" else "Edit server",
+                style = MaterialTheme.typography.titleMedium,
+                color = TextSlate800
             )
         },
         text = {
@@ -409,14 +380,14 @@ fun AddEditServerDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Server Name") },
+                    label = { Text("Name") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("input_server_name")
                 )
                 OutlinedTextField(
                     value = host,
                     onValueChange = { host = it },
-                    label = { Text("Host / IP Address") },
+                    label = { Text("Host") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("input_server_host")
                 )
@@ -442,14 +413,14 @@ fun AddEditServerDialog(
                 OutlinedTextField(
                     value = dns,
                     onValueChange = { dns = it },
-                    label = { Text("DNS Server") },
+                    label = { Text("DNS") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("input_server_dns")
                 )
                 OutlinedTextField(
                     value = pskSecret,
                     onValueChange = { pskSecret = it },
-                    label = { Text("Pre-Shared Key (PSK)") },
+                    label = { Text("Key") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("input_server_psk")
                 )
@@ -478,15 +449,15 @@ fun AddEditServerDialog(
                     }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = HighDensityPrimary, contentColor = Color.White),
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.testTag("save_server_btn")
             ) {
-                Text("SAVE", fontWeight = FontWeight.Bold)
+                Text("Save", style = MaterialTheme.typography.labelLarge)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("CANCEL", color = TextSlate600)
+                Text("Cancel", color = TextSlate500)
             }
         }
     )

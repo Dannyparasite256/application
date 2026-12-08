@@ -10,14 +10,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ClearAll
-import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -44,11 +42,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.theme.HighDensityBorderSubtle
-import com.example.ui.theme.HighDensityError
 import com.example.ui.theme.HighDensityPrimary
 import com.example.ui.theme.HighDensityPrimaryContainer
-import com.example.ui.theme.HighDensitySuccess
-import com.example.ui.theme.HighDensitySuccessDark
 import com.example.ui.theme.HighDensityTerminalBackground
 import com.example.ui.theme.HighDensityTerminalBorder
 import com.example.ui.theme.HighDensityTerminalMuted
@@ -83,19 +78,17 @@ fun DiagnosticsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
         // Header
         Text(
-            text = "NETWORK DIAGNOSTICS & LOGS",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = HighDensityPrimary,
-            letterSpacing = 1.sp
+            text = "Logs",
+            style = MaterialTheme.typography.headlineSmall,
+            color = TextSlate800
         )
         Text(
-            text = "Real-time socket inspector, ping tester, and cryptographic log stream.",
-            style = MaterialTheme.typography.bodySmall,
+            text = "A host check, then the record.",
+            style = MaterialTheme.typography.bodyMedium,
             color = TextSlate500
         )
 
@@ -106,15 +99,14 @@ fun DiagnosticsScreen(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             shape = RoundedCornerShape(16.dp),
-            border = BorderStroke(1.dp, HighDensityBorderSubtle)
+            border = BorderStroke(1.dp, HighDensityBorderSubtle),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "SOCKET REACHABILITY TESTER",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = HighDensityPrimary,
-                    letterSpacing = 0.5.sp
+                    text = "Reachability",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = TextSlate400
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -126,7 +118,7 @@ fun DiagnosticsScreen(
                     OutlinedTextField(
                         value = hostToPing,
                         onValueChange = { hostToPing = it },
-                        label = { Text("Server Host / IP") },
+                        label = { Text("Host") },
                         singleLine = true,
                         modifier = Modifier.weight(1f).testTag("input_ping_host")
                     )
@@ -137,12 +129,10 @@ fun DiagnosticsScreen(
                             containerColor = HighDensityPrimary,
                             contentColor = Color.White
                         ),
-                        shape = RoundedCornerShape(20.dp),
+                        shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.testTag("btn_test_ping")
                     ) {
-                        Icon(Icons.Default.Send, contentDescription = "Ping", modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("TEST", fontWeight = FontWeight.Bold)
+                        Text("Test", style = MaterialTheme.typography.labelLarge)
                     }
                 }
 
@@ -157,7 +147,7 @@ fun DiagnosticsScreen(
                             text = pingResult,
                             style = MaterialTheme.typography.bodySmall,
                             fontFamily = FontFamily.Monospace,
-                            color = if (pingResult.contains("Success", ignoreCase = true)) Color(0xFF4ADE80) else HighDensityWarning,
+                            color = if (pingResult.contains("Success", ignoreCase = true)) Color(0xFF8FCBAB) else HighDensityWarning,
                             modifier = Modifier.padding(10.dp),
                             fontSize = 11.5.sp
                         )
@@ -175,11 +165,11 @@ fun DiagnosticsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("ALL", "INFO", "WARN", "ERROR").forEach { filter ->
+                listOf("ALL" to "All", "INFO" to "Info", "WARN" to "Warn", "ERROR" to "Error").forEach { (filter, label) ->
                     FilterChip(
                         selected = selectedFilter == filter,
                         onClick = { selectedFilter = filter },
-                        label = { Text(filter, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
+                        label = { Text(label, style = MaterialTheme.typography.labelMedium) },
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = HighDensityPrimaryContainer,
                             selectedLabelColor = HighDensityPrimary
@@ -210,7 +200,8 @@ fun DiagnosticsScreen(
                 .weight(1f),
             colors = CardDefaults.cardColors(containerColor = HighDensityTerminalBackground),
             shape = RoundedCornerShape(16.dp),
-            border = BorderStroke(1.dp, HighDensityTerminalBorder)
+            border = BorderStroke(1.dp, HighDensityTerminalBorder),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
             if (filteredLogs.isEmpty()) {
                 Box(
@@ -218,7 +209,7 @@ fun DiagnosticsScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "No log events recorded yet.",
+                        text = "Nothing yet.",
                         style = MaterialTheme.typography.bodySmall,
                         color = HighDensityTerminalMuted
                     )
@@ -232,14 +223,14 @@ fun DiagnosticsScreen(
                 ) {
                     items(filteredLogs) { log ->
                         val badgeColor = when (log.level.uppercase()) {
-                            "INFO" -> Color(0xFF60A5FA)
-                            "WARN" -> Color(0xFFFBBF24)
-                            "ERROR" -> Color(0xFFF87171)
-                            else -> Color(0xFF4ADE80)
+                            "INFO" -> Color(0xFF9AA7B5)
+                            "WARN" -> Color(0xFFC4A36A)
+                            "ERROR" -> Color(0xFFD08A84)
+                            else -> Color(0xFF8FCBAB)
                         }
 
                         Surface(
-                            color = Color(0xFF2B2930),
+                            color = Color(0xFF1C1C1A),
                             shape = RoundedCornerShape(6.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -263,7 +254,7 @@ fun DiagnosticsScreen(
                                         text = log.level,
                                         style = MaterialTheme.typography.labelSmall,
                                         fontSize = 9.sp,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.Medium,
                                         color = badgeColor,
                                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
                                     )
